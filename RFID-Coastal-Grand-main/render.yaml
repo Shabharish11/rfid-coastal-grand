@@ -18,16 +18,6 @@
       - key: MQTT_PORT
         value: 1883
 
-  # Frontend Service
-  - type: web
-    name: rfid-frontend
-    env: static
-    buildCommand: npm install && npm run build
-    staticPublishPath: ./out
-    envVars:
-      - key: NEXT_PUBLIC_API_URL
-        value: https://rfid-backend.onrender.com
-
 databases:
   - name: rfid-mongodb
     plan: free
