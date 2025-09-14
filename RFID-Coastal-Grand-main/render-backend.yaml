@@ -1,0 +1,23 @@
+﻿services:
+  # Backend Service
+  - type: web
+    name: rfid-backend
+    env: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URL
+        fromDatabase:
+          name: rfid-mongodb
+          property: connectionString
+      - key: HTTP_PORT
+        value: 10000
+      - key: MQTT_PORT
+        value: 1883
+
+databases:
+  - name: rfid-mongodb
+    plan: free
